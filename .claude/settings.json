@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(gh project list --owner Chrisnerg --closed --format json)",
+      "PowerShell(gh api graphql -f query='{ __type\\(name:\"Mutation\"\\){ fields { name } } }' | ConvertFrom-Json | ForEach-Object { $_.data.__type.fields.name } | Where-Object { $_ -match 'ProjectV2' } | Sort-Object)"
+    ]
+  }
+}
